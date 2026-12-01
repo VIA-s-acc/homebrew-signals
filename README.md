@@ -6,4 +6,26 @@
 brew install VIA-s-acc/signals/signals
 ```
 
-The formula installs the prebuilt binaries from the [releases](https://github.com/VIA-s-acc/SignalProc/releases) and is updated automatically on every release. macOS 14 or newer, Linux x86_64.
+The `signals` formula installs the prebuilt binaries of the newest release (now 0.9.0) from the [releases](https://github.com/VIA-s-acc/SignalProc/releases) and follows every new release. macOS 14 or newer, Linux x86_64.
+
+## A fixed version
+
+Every release line also has its own formula, `signals@MAJOR.MINOR`. It stays on that line and only takes its patch releases:
+
+```bash
+brew install VIA-s-acc/signals/signals@0.9
+```
+
+It installs the same `signals` command, so remove the other one first (`brew uninstall signals`, or `brew unlink signals` to keep it). To stay on the version you already have instead, `brew pin signals` stops `brew upgrade` from touching it.
+
+| Formula | Version | macOS |
+|---|---|---|
+| `signals@0.9` | 0.9.0 | Apple Silicon and Intel |
+| `signals@0.8` | 0.8.0 | Apple Silicon only |
+| `signals@0.7` | 0.7.0 | Apple Silicon only |
+| `signals@0.6` | 0.6.0 | Apple Silicon only |
+| `signals@0.5` | 0.5.0 | Apple Silicon only |
+| `signals@0.4` | 0.4.0 | Apple Silicon only |
+| `signals@0.3` | 0.3.0 | Apple Silicon only |
+
+The files here are written on every release by `packaging/homebrew/render-tap.sh` in the Signals repository; edit the template there, not the formulas.
